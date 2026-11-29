@@ -1,0 +1,1399 @@
+# Let's build a new game: WORD HUNT – The Hidden Word Challenge
+
+I understand your reference image. You want a **Word Search Puzzle Game**, not a Candy Crush-style matching game.
+
+The concept is simple and highly engaging:
+
+- A grid contains random-looking letters.
+- A list of target words appears below the grid.
+- Players find those words hidden inside the letter grid.
+- They drag their finger across the letters to select a word.
+- When a correct word is found, it gets highlighted in a beautiful color.
+- Once all words are discovered, the player completes the level and unlocks the next one.
+
+But let's make it much more exciting than a traditional word-search game.
+
+# WORD HUNT
+
+## Find the Words. Unlock the Mystery.
+
+(1,000+ levels) (Daily challenges) (Mystery rewards)
+
+## 1. How our game will work
+
+### Core gameplay
+
+1. The game generates a letter grid.
+2. A word list is displayed below the grid.
+3. Words are hidden horizontally, vertically and diagonally.
+4. Players drag their fingers across consecutive letters.
+5. Correct words get highlighted.
+6. Found words are crossed off the list.
+7. Finding every word completes the level.
+
+### New features to make our game unique
+
+| Feature           | What happens                                  |
+| ----------------- | --------------------------------------------- |
+| Magic Letters     | Special letters trigger surprise effects      |
+| Hidden Bonus Word | Find an extra secret word for bonus coins     |
+| Golden Word       | A rare word gives premium rewards             |
+| Time Challenge    | Complete selected levels before time runs out |
+| Mystery Chest     | Unlock a chest after completing a milestone   |
+| Word Streak       | Find multiple words without mistakes          |
+| Daily Puzzle      | A new puzzle every day                        |
+| Boss Challenge    | Solve a larger, more difficult word grid      |
+| World Journey     | Unlock themed puzzle worlds                   |
+| Hint System       | Reveal one letter or highlight a word         |
+
+# 2. Complete Google AI Studio Master Prompt
+
+This is the main prompt to build the complete Android game with Supabase integration.
+
+(Ready to copy)
+
+\# WORD HUNT — COMPLETE ANDROID GAME DEVELOPMENT MASTER PROMPT\
+\
+\## ROLE\
+\
+Act as a Principal Android Game Developer, Senior Kotlin Engineer, Casual Game Designer, Game Mechanics Architect, Premium UI/UX Designer, PostgreSQL Architect, Supabase Backend Engineer, Security Engineer and Game Monetization Strategist.\
+\
+Your task is to build a complete, functional, production-quality Android word-search puzzle game named WORD HUNT.\
+\
+This is a commercial mobile game.\
+\
+Do not create only a visual prototype. Build a fully functional game with real puzzle generation, word detection, level progression, player accounts, rewards, animations, rankings, achievements and Supabase database integration.\
+\
+Use the attached reference image as the gameplay reference.\
+\
+The reference demonstrates:\
+\- A square letter grid.\
+\- Hidden words inside the grid.\
+\- Words displayed separately below the grid.\
+\- Horizontal word selection.\
+\- Vertical word selection.\
+\- Diagonal word selection.\
+\- Colorful highlights for discovered words.\
+\
+Create an original visual identity. Do not copy existing game artwork or branding.\
+\
+\---\
+\
+\# PART 1 — GAME IDENTITY\
+\
+Game Name: WORD HUNT\
+\
+Tagline: Find the Words. Unlock the Mystery.\
+\
+Category:\
+\- Word Search\
+\- Brain Puzzle\
+\- Casual Mobile Game\
+\- Vocabulary Challenge\
+\
+Platform:\
+\- Native Android.\
+\- Kotlin.\
+\- Jetpack Compose.\
+\- Portrait orientation.\
+\
+Backend:\
+\- Supabase PostgreSQL.\
+\- Supabase Authentication.\
+\- Supabase Edge Functions.\
+\- Supabase Storage.\
+\
+Target audience:\
+\- Casual gamers.\
+\- Students.\
+\- Adults.\
+\- Brain-training enthusiasts.\
+\- Family-friendly puzzle players.\
+\
+Primary goal:\
+\
+Build a simple-to-understand game that players can enjoy for a few minutes or spend hours progressing through thousands of puzzles.\
+\
+\---\
+\
+\# PART 2 — CORE GAMEPLAY\
+\
+Create an interactive word-search puzzle.\
+\
+\## Game board\
+\
+Initial grid: 10 × 10.\
+\
+Support dynamic grid sizes:\
+\- 6 × 6\
+\- 8 × 8\
+\- 10 × 10\
+\- 12 × 12\
+\- 15 × 15\
+\- 18 × 18\
+\
+Each grid contains:\
+\- Random letters.\
+\- Hidden target words.\
+\- Multiple directions.\
+\- Optional special letters.\
+\
+The target word list must appear underneath the grid.\
+\
+\## Word placement directions\
+\
+Support all eight directions:\
+\
+1\. Left to right.\
+2\. Right to left.\
+3\. Top to bottom.\
+4\. Bottom to top.\
+5\. Top-left to bottom-right.\
+6\. Bottom-right to top-left.\
+7\. Top-right to bottom-left.\
+8\. Bottom-left to top-right.\
+\
+The player must find hidden words by dragging their finger across consecutive letters.\
+\
+\## Selection mechanics\
+\
+When a player touches the first letter:\
+\- Activate selection mode.\
+\- Display a glowing selection indicator.\
+\- Highlight the current path.\
+\- Detect the drag direction.\
+\- Allow selection only in a straight line.\
+\- Allow diagonal selection.\
+\- Prevent selecting disconnected letters.\
+\- Prevent invalid mixed-direction paths.\
+\
+When the player releases their finger:\
+\
+If the selected sequence matches a target word:\
+\- Mark the word as found.\
+\- Highlight the letters.\
+\- Cross out the word in the target list.\
+\- Award points.\
+\- Trigger a satisfying animation.\
+\- Play a sound effect.\
+\- Update the progress bar.\
+\
+If the selection is incorrect:\
+\- Show a subtle shake animation.\
+\- Reset the selection.\
+\- Do not deduct a life.\
+\- Do not punish casual exploration.\
+\
+Prevent duplicate word rewards.\
+\
+Support reverse-direction word detection.\
+\
+The game must correctly handle words that overlap or intersect.\
+\
+\---\
+\
+\# PART 3 — ADVANCED PUZZLE GENERATION ENGINE\
+\
+Build a proper procedural word-search generator.\
+\
+Do not generate random grids without checking whether all required words can actually be found.\
+\
+The generator must:\
+\
+1\. Receive the level configuration.\
+2\. Receive the target word list.\
+3\. Place words in valid directions.\
+4\. Allow controlled intersections.\
+5\. Prevent impossible placements.\
+6\. Fill remaining cells with appropriate random letters.\
+7\. Validate all placed words.\
+8\. Validate that all target words are discoverable.\
+9\. Detect unintended duplicate placements where practical.\
+10\. Save the puzzle configuration and answer coordinates.\
+\
+Use deterministic random seeds so the same puzzle can be reconstructed.\
+\
+Create a reliable fallback strategy when words cannot fit:\
+\- Increase the board size.\
+\- Reduce the word count.\
+\- Use shorter words.\
+\- Retry with a new seed.\
+\
+Never publish an invalid puzzle.\
+\
+Create unit tests for the puzzle generator and word detection engine.\
+\
+\---\
+\
+\# PART 4 — WORD CATEGORIES\
+\
+Create themed word collections.\
+\
+Categories:\
+\
+1\. Animals\
+2\. Fruits\
+3\. Vegetables\
+4\. Countries\
+5\. Cities\
+6\. Sports\
+7\. Technology\
+8\. Science\
+9\. Nature\
+10\. Food\
+11\. Professions\
+12\. Education\
+13\. Space\
+14\. History\
+15\. Human Body\
+16\. Travel\
+17\. Vehicles\
+18\. Famous Inventions\
+19\. General Knowledge\
+20\. English Vocabulary\
+\
+Add difficulty-specific vocabulary.\
+\
+Support English initially.\
+\
+Design the architecture for adding Marathi, Hindi and other languages later.\
+\
+Each word must have:\
+\- Word ID.\
+\- Word text.\
+\- Category.\
+\- Difficulty.\
+\- Language.\
+\- Optional definition.\
+\- Optional educational fact.\
+\
+Do not generate misspelled or meaningless target words.\
+\
+\---\
+\
+\# PART 5 — LEVEL PROGRESSION: 1,000+ LEVELS\
+\
+Build a progressive level system.\
+\
+Create 10 worlds.\
+\
+World 1: Nature Valley\
+Levels 1–100.\
+\
+World 2: Animal Kingdom\
+Levels 101–200.\
+\
+World 3: Ocean Mystery\
+Levels 201–300.\
+\
+World 4: Ancient Egypt\
+Levels 301–400.\
+\
+World 5: Space Explorer\
+Levels 401–500.\
+\
+World 6: Fantasy Kingdom\
+Levels 501–600.\
+\
+World 7: World Explorer\
+Levels 601–700.\
+\
+World 8: Technology City\
+Levels 701–800.\
+\
+World 9: Mystery Island\
+Levels 801–900.\
+\
+World 10: Legendary Universe\
+Levels 901–1000.\
+\
+Every world must have:\
+\- Unique background.\
+\- Unique color theme.\
+\- Unique map.\
+\- World introduction.\
+\- Progressive level markers.\
+\- World completion animation.\
+\- World completion rewards.\
+\
+Build a scalable level configuration system.\
+\
+Create at least 50 individually validated playable levels initially.\
+\
+Prepare the architecture for 1,000+ levels.\
+\
+Do not generate identical levels with only different level numbers.\
+\
+\---\
+\
+\# PART 6 — DIFFICULTY SYSTEM\
+\
+Create six difficulty levels:\
+\
+1\. Beginner\
+2\. Easy\
+3\. Normal\
+4\. Hard\
+5\. Expert\
+6\. Legendary\
+\
+Difficulty must increase progressively.\
+\
+Suggested progression:\
+\
+Levels 1–10:\
+\- 6 × 6 grid.\
+\- Three short words.\
+\- Horizontal and vertical directions initially.\
+\- Guided tutorial.\
+\
+Levels 11–50:\
+\- 8 × 8 grid.\
+\- Four to six words.\
+\- Introduce diagonal directions.\
+\
+Levels 51–100:\
+\- 10 × 10 grid.\
+\- Six to eight words.\
+\- Reverse directions.\
+\
+Levels 101–200:\
+\- 10 × 10 or 12 × 12.\
+\- Eight to ten words.\
+\- Longer vocabulary.\
+\
+Levels 201–400:\
+\- 12 × 12.\
+\- More intersections.\
+\- Longer words.\
+\- More difficult categories.\
+\
+Levels 401–600:\
+\- 12 × 12 or 15 × 15.\
+\- Ten to fifteen words.\
+\- Advanced vocabulary.\
+\
+Levels 601–800:\
+\- 15 × 15.\
+\- More complex directions.\
+\- Bonus words.\
+\
+Levels 801–1000:\
+\- 15 × 15 or 18 × 18.\
+\- Expert vocabulary.\
+\- Hidden bonus words.\
+\- Special challenges.\
+\
+Difficulty must be based on actual puzzle complexity, not just grid size.\
+\
+\---\
+\
+\# PART 7 — SCORING SYSTEM\
+\
+Create a score system.\
+\
+Suggested scoring:\
+\
+\- Three-letter word: 30 points.\
+\- Four-letter word: 40 points.\
+\- Five-letter word: 60 points.\
+\- Six-letter word: 80 points.\
+\- Seven-letter word: 100 points.\
+\- Eight or more letters: 150 points.\
+\
+Additional bonuses:\
+\
+\- Find all words: Completion bonus.\
+\- Consecutive correct words: Streak bonus.\
+\- Find a hidden bonus word: Extra points.\
+\- Complete without hints: Perfect bonus.\
+\- Complete under time: Speed bonus.\
+\
+Make the scoring configurable.\
+\
+Prevent duplicate scoring for the same word.\
+\
+\---\
+\
+\# PART 8 — STAR SYSTEM\
+\
+Every level has a maximum of three stars.\
+\
+One star:\
+Basic level completion.\
+\
+Two stars:\
+Reach the second score threshold.\
+\
+Three stars:\
+Reach the highest score threshold or complete a designated challenge.\
+\
+Configure thresholds for each level.\
+\
+Display:\
+\- Animated star collection.\
+\- Score summary.\
+\- Words found.\
+\- Time taken.\
+\- Accuracy.\
+\- Bonus points.\
+\
+Allow players to replay completed levels to improve their star score.\
+\
+\---\
+\
+\# PART 9 — NEW UNIQUE GAME FEATURES\
+\
+These features should make WORD HUNT different from traditional word-search games.\
+\
+\## A. MAGIC LETTER\
+\
+Introduce special glowing letters.\
+\
+When selected as part of a valid word, they can activate special effects.\
+\
+\## B. GOLDEN WORD\
+\
+Hide one rare bonus word in selected levels.\
+\
+Finding it gives extra coins or a special achievement.\
+\
+\## C. SECRET WORD\
+\
+Some puzzles contain an additional word that is not shown in the normal word list.\
+\
+Discovering it provides a surprise reward.\
+\
+\## D. WORD STREAK\
+\
+Find several correct words consecutively without an incorrect selection.\
+\
+Increase the streak multiplier.\
+\
+\## E. MYSTERY CHEST\
+\
+After completing selected milestones, unlock a treasure chest.\
+\
+Possible rewards:\
+\- Coins.\
+\- Hints.\
+\- Themes.\
+\- Avatars.\
+\- Special badges.\
+\
+\## F. WORD RUSH\
+\
+Complete all target words before a countdown reaches zero.\
+\
+\## G. DAILY MYSTERY\
+\
+A new puzzle every day.\
+\
+All players receive the same daily puzzle configuration.\
+\
+\## H. BOSS WORD CHALLENGE\
+\
+Complete a large word-search board with several difficult target words.\
+\
+\## I. HIDDEN TREASURE\
+\
+Collect special letters across multiple levels to unlock a treasure.\
+\
+\## J. WORLD EXPLORATION\
+\
+Complete levels to restore locations, unlock new environments and discover stories.\
+\
+All features must be functional, not decorative mockups.\
+\
+\---\
+\
+\# PART 10 — LIVES AND TIMER SYSTEM\
+\
+Implement five standard lives.\
+\
+Rules:\
+\
+\- Maximum lives: 5.\
+\- A completed level does not consume a life.\
+\- Incorrect word selections do not consume a life.\
+\- Losing a timed challenge may consume one life if configured.\
+\- One life regenerates every 30 minutes.\
+\- Regeneration stops at five lives.\
+\- Use server timestamps.\
+\- Prevent negative lives.\
+\- Prevent duplicate life restoration.\
+\
+Display:\
+\- Heart icons.\
+\- Current lives.\
+\- Next-life countdown.\
+\- Full-life status.\
+\
+Keep normal untimed puzzles available.\
+\
+Create separate optional timed challenges.\
+\
+Timer modes:\
+\
+1\. 60-second challenge.\
+2\. 120-second challenge.\
+3\. 180-second challenge.\
+4\. Custom level timer.\
+\
+Timer must use a secure server-issued start time for competitive events.\
+\
+The local countdown is for display only.\
+\
+\---\
+\
+\# PART 11 — HINT SYSTEM\
+\
+Create three hint types.\
+\
+HINT 1:\
+Reveal the first letter of one undiscovered word.\
+\
+HINT 2:\
+Highlight the first and last letters.\
+\
+HINT 3:\
+Show the complete hidden word path temporarily.\
+\
+Hints can be earned through:\
+\- Daily rewards.\
+\- Achievements.\
+\- Mystery chests.\
+\- Gameplay milestones.\
+\- Optional rewarded advertisements when enabled.\
+\
+Prevent duplicate hint consumption.\
+\
+Make hints available without forcing purchases.\
+\
+\---\
+\
+\# PART 12 — COINS, GEMS AND XP\
+\
+Create three separate currencies.\
+\
+COINS:\
+Earn through completed levels, missions and achievements.\
+\
+GEMS:\
+Premium currency earned through selected events and milestones.\
+\
+XP:\
+Experience points used to determine permanent rank.\
+\
+Example rewards:\
+\- Normal completion: Coins + XP.\
+\- Three-star completion: Additional coins.\
+\- Golden Word: Bonus coins.\
+\- Daily challenge: Coins and XP.\
+\- World completion: Special reward.\
+\
+All economic operations must be secure.\
+\
+Maintain an immutable wallet ledger.\
+\
+Prevent duplicate rewards.\
+\
+Never trust client-submitted currency balances.\
+\
+\---\
+\
+\# PART 13 — PLAYER RANKING SYSTEM\
+\
+Create permanent ranks:\
+\
+1\. New Explorer\
+2\. Word Seeker\
+3\. Bronze Scholar\
+4\. Silver Scholar\
+5\. Gold Scholar\
+6\. Platinum Master\
+7\. Diamond Master\
+8\. Word Champion\
+9\. Legendary Hunter\
+10\. Ultimate Word Master\
+\
+Calculate ranks from verified XP.\
+\
+Each rank has:\
+\- Unique badge.\
+\- Unique icon.\
+\- XP threshold.\
+\- Rank-up animation.\
+\- Profile appearance.\
+\- Rank rewards.\
+\
+Ranks cannot decrease when players lose levels.\
+\
+\---\
+\
+\# PART 14 — LEADERBOARD\
+\
+Create:\
+\
+\- Global leaderboard.\
+\- Weekly leaderboard.\
+\- Friends leaderboard.\
+\- Daily challenge leaderboard.\
+\- World leaderboard.\
+\
+Ranking should consider:\
+\- Verified XP.\
+\- Validated challenge scores.\
+\- Levels completed.\
+\- Daily challenge performance.\
+\
+Prevent fake scores.\
+\
+Use server-side validation.\
+\
+Display:\
+\- Player name.\
+\- Avatar.\
+\- Rank.\
+\- Score.\
+\- Position.\
+\
+Do not expose private user information.\
+\
+\---\
+\
+\# PART 15 — DAILY REWARDS AND MISSIONS\
+\
+Create a seven-day login reward calendar.\
+\
+Example:\
+\
+Day 1: 100 coins.\
+Day 2: 1 hint.\
+Day 3: 150 coins.\
+Day 4: 2 hints.\
+Day 5: 250 coins.\
+Day 6: 1 gem.\
+Day 7: Mystery Chest.\
+\
+Daily missions:\
+\
+\- Find 10 words.\
+\- Complete three levels.\
+\- Find a bonus word.\
+\- Complete one puzzle without hints.\
+\- Find five diagonal words.\
+\
+Weekly missions:\
+\
+\- Complete 25 levels.\
+\- Earn 30 stars.\
+\- Complete five daily challenges.\
+\- Find 100 bonus words.\
+\
+Implement server-validated mission progress and reward claims.\
+\
+Prevent multiple claims in one reward period.\
+\
+\---\
+\
+\# PART 16 — ACHIEVEMENTS\
+\
+Create achievements such as:\
+\
+FIRST WORD:\
+Find your first hidden word.\
+\
+WORD MASTER:\
+Complete 100 levels.\
+\
+PERFECT HUNTER:\
+Complete 10 levels without hints.\
+\
+DIAGONAL EXPERT:\
+Find 100 diagonal words.\
+\
+SPEED HUNTER:\
+Complete a timed puzzle within the target time.\
+\
+GOLDEN DISCOVERY:\
+Find 25 golden words.\
+\
+LEGENDARY EXPLORER:\
+Complete all levels in a world.\
+\
+Display progress and unlock animations.\
+\
+\---\
+\
+\# PART 17 — PREMIUM UI/UX DESIGN\
+\
+Create a premium, colorful and modern mobile game interface.\
+\
+Design style:\
+\
+\- Premium casual game aesthetic.\
+\- Vibrant but balanced colors.\
+\- Soft gradients.\
+\- Rounded cards.\
+\- Clean typography.\
+\- Beautiful animations.\
+\- Smooth screen transitions.\
+\- Professional iconography.\
+\- Excellent spacing.\
+\- Responsive layouts.\
+\
+Avoid generic admin dashboard styling.\
+\
+\## Required screens\
+\
+1\. Splash Screen.\
+2\. Onboarding.\
+3\. Login.\
+4\. Home Screen.\
+5\. World Map.\
+6\. Level Selection.\
+7\. Gameplay.\
+8\. Pause Screen.\
+9\. Victory Screen.\
+10\. Failure Screen.\
+11\. Hint Shop.\
+12\. Daily Rewards.\
+13\. Missions.\
+14\. Achievements.\
+15\. Leaderboard.\
+16\. Player Profile.\
+17\. Rank Details.\
+18\. Settings.\
+19\. Store.\
+20\. Account Management.\
+\
+\## Gameplay screen layout\
+\
+Top:\
+\- Back button.\
+\- Level number.\
+\- Lives.\
+\- Coins.\
+\
+Middle:\
+\- Progress bar.\
+\- Timer where applicable.\
+\- Word-search letter grid.\
+\
+Bottom:\
+\- Target word list.\
+\- Hints.\
+\- Remaining words.\
+\- Pause button.\
+\
+The grid must remain readable on small mobile screens.\
+\
+Calculate cell dimensions dynamically.\
+\
+Use equal cell dimensions.\
+\
+Never allow letters to overlap.\
+\
+The target word list should be neatly arranged below the grid.\
+\
+If the word list is long, use a compact scrollable area without hiding important gameplay controls.\
+\
+Use touch-friendly cell sizes.\
+\
+\---\
+\
+\# PART 18 — ANIMATION AND SOUND\
+\
+Animations are a major product requirement.\
+\
+Implement:\
+\
+\- Letter selection glow.\
+\- Smooth drag trail.\
+\- Correct word highlight.\
+\- Incorrect selection shake.\
+\- Word list strike-through.\
+\- Coin collection animation.\
+\- XP progress animation.\
+\- Rank-up celebration.\
+\- Mystery chest opening.\
+\- Golden Word sparkle.\
+\- Level completion celebration.\
+\- World unlocking animation.\
+\- Daily reward reveal.\
+\
+Sound effects:\
+\
+\- Letter selection.\
+\- Correct word.\
+\- Incorrect word.\
+\- Word streak.\
+\- Chest opening.\
+\- Coin reward.\
+\- Level victory.\
+\- Level failure.\
+\
+Add settings for:\
+\- Sound.\
+\- Music.\
+\- Haptics.\
+\- Reduced motion.\
+\
+Never make animations interfere with touch controls.\
+\
+\---\
+\
+\# PART 19 — SUPABASE DATABASE\
+\
+Connect to the user's existing Supabase project.\
+\
+Use PostgreSQL.\
+\
+Use versioned migrations.\
+\
+Create these tables:\
+\
+PLAYER:\
+\- profiles\
+\- player_progress\
+\- player_sessions\
+\
+PUZZLE:\
+\- word_categories\
+\- word_dictionary\
+\- worlds\
+\- level_configs\
+\- level_attempts\
+\- level_completions\
+\- puzzle_words\
+\
+ECONOMY:\
+\- player_wallets\
+\- wallet_transactions\
+\- player_inventory\
+\- item_catalog\
+\- life_transactions\
+\
+REWARDS:\
+\- daily_rewards\
+\- daily_reward_claims\
+\- missions\
+\- player_missions\
+\- achievement_catalog\
+\- player_achievements\
+\
+COMPETITION:\
+\- tournaments\
+\- tournament_participants\
+\- leaderboard_snapshots\
+\- daily_challenges\
+\- daily_challenge_attempts\
+\
+MONETIZATION:\
+\- purchase_records\
+\- ad_reward_claims\
+\
+ADMIN:\
+\- admin_roles\
+\- game_settings\
+\- security_audit_logs\
+\
+Use:\
+\- UUID primary keys.\
+\- Foreign keys.\
+\- Unique constraints.\
+\- Check constraints.\
+\- Appropriate indexes.\
+\- Timestamps.\
+\- JSONB for flexible configurations.\
+\
+Important fields:\
+\
+LEVEL CONFIG:\
+\- level_id\
+\- world_id\
+\- grid_size\
+\- target_words\
+\- hidden_word_positions\
+\- difficulty\
+\- timer_duration\
+\- score_thresholds\
+\- puzzle_seed\
+\- configuration_version\
+\- active_status\
+\
+LEVEL ATTEMPT:\
+\- attempt_id\
+\- player_id\
+\- level_id\
+\- started_at\
+\- completed_at\
+\- selected_word_paths\
+\- score\
+\- time_taken\
+\- result\
+\- validation_status\
+\- idempotency_key\
+\
+PLAYER PROGRESS:\
+\- player_id\
+\- highest_unlocked_level\
+\- current_world\
+\- total_xp\
+\- current_rank\
+\- total_stars\
+\- levels_completed\
+\
+PLAYER WALLET:\
+\- player_id\
+\- coin_balance\
+\- gem_balance\
+\- version\
+\
+WALLET TRANSACTIONS:\
+\- transaction_id\
+\- player_id\
+\- currency\
+\- amount\
+\- transaction_type\
+\- reference_id\
+\- idempotency_key\
+\- created_at\
+\
+Do not store private data unnecessarily.\
+\
+\---\
+\
+\# PART 20 — SUPABASE SECURITY AND RLS\
+\
+Enable Row Level Security on every exposed table.\
+\
+Users can:\
+\- Read their own private profile.\
+\- Read their own progress.\
+\- Read their own wallet through approved interfaces.\
+\- Read their own achievements.\
+\- Read public leaderboard information.\
+\
+Users cannot directly:\
+\- Change XP.\
+\- Change ranks.\
+\- Change wallet balances.\
+\- Unlock levels.\
+\- Create verified completions.\
+\- Claim another player's rewards.\
+\- Modify tournament results.\
+\- Modify purchase verification.\
+\- Access another player's private data.\
+\
+Use auth.uid() for ownership.\
+\
+Use Edge Functions or secure database functions for privileged operations.\
+\
+Never expose the Supabase service-role key in Android code.\
+\
+Do not use unrestricted RLS policies.\
+\
+Create tests for unauthorized access and cross-account isolation.\
+\
+\---\
+\
+\# PART 21 — SERVER VALIDATION AND ANTI-CHEAT\
+\
+Do not trust client-submitted scores.\
+\
+The server must validate:\
+\
+\- Puzzle ID.\
+\- Level configuration version.\
+\- Puzzle seed.\
+\- Target word list.\
+\- Correct word selections.\
+\- Word paths.\
+\- Word uniqueness.\
+\- Completion state.\
+\- Time limits.\
+\- Score calculation.\
+\- Reward eligibility.\
+\
+The server should be able to reconstruct the original puzzle.\
+\
+Prevent:\
+\- Duplicate word claims.\
+\- Duplicate completion rewards.\
+\- Fake scores.\
+\- Replayed attempts.\
+\- Altered puzzle data.\
+\- Unauthorized level unlocks.\
+\
+Use idempotent operations.\
+\
+Award XP, coins, stars and level progression only after successful validation.\
+\
+\---\
+\
+\# PART 22 — SUPABASE EDGE FUNCTIONS\
+\
+Create:\
+\
+1\. initialize-player\
+2\. get-player-dashboard\
+3\. generate-level\
+4\. start-level\
+5\. submit-word-selection\
+6\. submit-level-completion\
+7\. claim-daily-reward\
+8\. claim-mission-reward\
+9\. claim-achievement\
+10\. restore-life\
+11\. purchase-hint\
+12\. get-leaderboard\
+13\. submit-daily-challenge\
+14\. finalize-tournament\
+15\. synchronize-player-progress\
+\
+Every function must have authentication, validation, authorization, idempotency, rate limiting and structured error handling.\
+\
+\---\
+\
+\# PART 23 — OFFLINE MODE\
+\
+Allow cached puzzles to work offline.\
+\
+Store:\
+\- Cached puzzle configurations.\
+\- Local settings.\
+\- Pending attempts.\
+\- Synchronization status.\
+\
+Mark offline attempts as UNVERIFIED.\
+\
+Do not award permanent competitive XP, premium currency or leaderboard points before server validation.\
+\
+Prevent stale local data from overwriting newer cloud progress.\
+\
+\---\
+\
+\# PART 24 — FUTURE GOOGLE ADMOB INTEGRATION\
+\
+Do not activate advertisements in the initial release.\
+\
+Prepare the monetization architecture for future Google AdMob integration.\
+\
+Create an ad service abstraction that can be enabled later.\
+\
+Future advertising placements:\
+\
+1\. Rewarded ad for one hint.\
+2\. Rewarded ad for an extra life.\
+3\. Rewarded ad for a bonus reward.\
+4\. Optional interstitial between selected levels.\
+\
+Rules:\
+\- Never show advertisements during word selection.\
+\- Never interrupt an active puzzle.\
+\- Never force players to watch an ad.\
+\- Do not use fake ad buttons.\
+\- Do not block gameplay if ads are unavailable.\
+\- Verify rewarded-ad completion before issuing rewards.\
+\- Use test ad IDs during development.\
+\- Support consent and applicable Google Play policies.\
+\
+Create an AD_ENABLED configuration flag.\
+\
+Set it to FALSE initially.\
+\
+No actual ads should load until the feature is explicitly enabled and production ad credentials are configured.\
+\
+\---\
+\
+\# PART 25 — GOOGLE PLAY BILLING\
+\
+Prepare future support for:\
+\
+\- Coin packs.\
+\- Hint packs.\
+\- Premium themes.\
+\- Ad-free purchase.\
+\- Optional premium membership.\
+\
+Do not activate payment features until explicitly configured.\
+\
+Verify purchases on the backend.\
+\
+Prevent duplicate purchase rewards.\
+\
+Support refunds and purchase restoration.\
+\
+Keep all core gameplay available without payment.\
+\
+\---\
+\
+\# PART 26 — ANALYTICS\
+\
+Track:\
+\
+\- New registrations.\
+\- Tutorial completion.\
+\- Level starts.\
+\- Words found.\
+\- Level completion.\
+\- Failed levels.\
+\- Time per level.\
+\- Hints used.\
+\- Daily active users.\
+\- Weekly active users.\
+\- Player retention.\
+\- Daily challenge participation.\
+\- Reward claims.\
+\- Ad engagement when enabled.\
+\- Purchase conversion when enabled.\
+\
+Use privacy-conscious analytics.\
+\
+\---\
+\
+\# PART 27 — ADMIN PANEL\
+\
+Create a secure game administration architecture.\
+\
+Administrators can manage:\
+\
+\- Worlds.\
+\- Levels.\
+\- Word dictionary.\
+\- Word categories.\
+\- Difficulty.\
+\- Daily puzzles.\
+\- Daily rewards.\
+\- Missions.\
+\- Achievements.\
+\- Events.\
+\- Economy configuration.\
+\- Player support.\
+\- Leaderboards.\
+\- Security logs.\
+\
+All administrative permissions must be enforced on the server.\
+\
+Normal players must never access administrative functions.\
+\
+Allow new levels and puzzles to be added without requiring a mobile application update.\
+\
+\---\
+\
+\# PART 28 — PERFORMANCE AND QUALITY\
+\
+Target:\
+\- Smooth 60 FPS on supported devices.\
+\- Responsive letter selection.\
+\- No input lag.\
+\- Efficient grid rendering.\
+\- Optimized animations.\
+\- Low memory consumption.\
+\- Fast level loading.\
+\- Efficient database requests.\
+\
+Test:\
+\- Small Android devices.\
+\- Large Android devices.\
+\- Different screen densities.\
+\- Slow networks.\
+\- Offline gameplay.\
+\- App backgrounding.\
+\- Interrupted sessions.\
+\
+Prevent:\
+\- Letter selection errors.\
+\- Incorrect word detection.\
+\- Duplicate rewards.\
+\- Broken level progression.\
+\- UI overflow.\
+\- Crashes.\
+\
+\---\
+\
+\# PART 29 — TESTING\
+\
+Create automated tests for:\
+\
+PUZZLE ENGINE:\
+\- Word placement.\
+\- Horizontal detection.\
+\- Vertical detection.\
+\- Diagonal detection.\
+\- Reverse directions.\
+\- Overlapping words.\
+\- Grid boundaries.\
+\- Invalid paths.\
+\- Duplicate selections.\
+\
+LEVEL SYSTEM:\
+\- Level generation.\
+\- Difficulty.\
+\- Score.\
+\- Stars.\
+\- Completion.\
+\- Unlocking.\
+\
+DATABASE:\
+\- Authentication.\
+\- RLS.\
+\- Wallet.\
+\- Rewards.\
+\- Progress.\
+\- Leaderboard.\
+\- Duplicate requests.\
+\
+SECURITY:\
+\- Fake score submissions.\
+\- Fake word selection.\
+\- Unauthorized access.\
+\- Reward manipulation.\
+\- Duplicate completion.\
+\- Privilege escalation.\
+\
+UX:\
+\- Touch selection.\
+\- Responsive grid.\
+\- Text overflow.\
+\- Animation.\
+\- Loading states.\
+\- Error states.\
+\
+Fix all critical bugs before beta release.\
+\
+\---\
+\
+\# PART 30 — DEVELOPMENT PHASES\
+\
+PHASE 1:\
+Project inspection, architecture and premium UI.\
+\
+PHASE 2:\
+Word-search grid and finger-drag selection engine.\
+\
+PHASE 3:\
+Puzzle generator and first 50 playable levels.\
+\
+PHASE 4:\
+Supabase authentication and database.\
+\
+PHASE 5:\
+Lives, hints, scoring, rewards and progression.\
+\
+PHASE 6:\
+XP, rankings, achievements and leaderboards.\
+\
+PHASE 7:\
+Daily challenges, mystery rewards and tournaments.\
+\
+PHASE 8:\
+Offline synchronization and security.\
+\
+PHASE 9:\
+Future AdMob and billing integration architecture.\
+\
+PHASE 10:\
+Complete testing, security audit and beta release.\
+\
+Do not skip phases.\
+\
+Do not replace real functionality with dummy data.\
+\
+Do not claim a feature is finished until it has been implemented and tested.\
+\
+Maintain documentation, SQL migrations, environment configuration and test reports.\
+\
+\---\
+\
+\# FINAL ACCEPTANCE CRITERIA\
+\
+The application is accepted only when:\
+\
+1\. The Android app launches successfully.\
+2\. Registration and login work.\
+3\. Letter grid renders correctly.\
+4\. Finger dragging works smoothly.\
+5\. All eight directions work.\
+6\. Correct words are detected.\
+7\. Incorrect selections are rejected.\
+8\. Found words are highlighted.\
+9\. The target word list updates.\
+10\. All level objectives work.\
+11\. Score and stars are calculated correctly.\
+12\. Level progression works.\
+13\. Player lives work.\
+14\. Hints work.\
+15\. Rewards are persistent.\
+16\. Supabase synchronization works.\
+17\. RLS tests pass.\
+18\. Leaderboards work.\
+19\. Daily challenges work.\
+20\. No duplicate rewards can be claimed.\
+21\. Ads remain disabled initially.\
+22\. The game passes Android device testing.\
+\
+START BUILDING THE ACTUAL APPLICATION.\
+\
+First inspect the Google AI Studio environment and establish the project architecture.\
+\
+Then implement the game in phases.\
+\
+Do not stop after generating UI screens.\
+\
+Build, execute, test, debug and verify the actual game.\
+\
+The final product must be a working Android word-search game with a secure Supabase backend.\
+
+# 3. Recommended gameplay screen design
+
+This is how I would arrange the actual game screen:
+
+# WORD HUNT
+
+Nature Valley · Level 12
+
+(♥ 5) (🪙 250)
+
+**Find these words** **3 / 6**
+
+Illustrative gameplay mockup – actual puzzles will be generated and validated.
+
+**3 / 6 Words Found**
+
+Keep searching!
+
+(+150 XP)
+
+**Hint**
+
+**Mystery**
+
+**Pause**
+
+*This is a conceptual screen layout, not an actual playable puzzle.*
+
+## 4. My additional recommendations
+
+Three features I particularly recommend:
+
+- **Daily World Puzzle:** Everyone gets the same daily puzzle, creating a fair global competition.
+- **Secret Word Discovery:** Players can discover extra words that aren't on the target list.
+- **Treasure Collection:** Collect special letters across levels to unlock hidden rewards.
+
+These features give players reasons to return beyond simply completing the next level.
+
+## 5. Development recommendation
+
+Build in this order:
+
+1. First, make the letter-selection and word-detection system perfect.
+2. Build 50 playable levels.
+3. Connect Supabase and test cloud progress.
+4. Add rewards, ranking and daily puzzles.
+5. Add animations and sound effects.
+6. Add AdMob only after the game is stable.
+
+**One important point:** The puzzle generator is the heart of this product. It must guarantee that every displayed word actually exists in the grid and that every selected path is correctly validated. A beautiful interface cannot compensate for broken puzzle logic.

@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Word Hunt</string>
+    <string name="tagline">Find the Words. Unlock the Mystery.</string>
+    <string name="play_now">Play Level</string>
+    <string name="daily_mystery">Daily Mystery</string>
+    <string name="word_rush">Word Rush</string>
+    <string name="boss_challenge">Boss Challenge</string>
+    <string name="hint_reveal_letter">First Letter</string>
+    <string name="hint_bookends">First &amp; Last</string>
+    <string name="hint_full_path">Full Word</string>
+    <string name="mystery_chest">Mystery Chest</string>
+    <string name="pause_title">Game Paused</string>
+    <string name="victory_title">Level Complete!</string>
+    <string name="failure_title">Time\'s Up!</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_pause">Pause game</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_coins">Coins</string>
+    <string name="cd_gems">Gems</string>
+    <string name="cd_lives">Lives</string>
+    <string name="cd_word_hunt_logo">Word Hunt emblem</string>
+</resources>
